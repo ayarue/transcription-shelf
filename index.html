@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <title>필사 서가 — 나만의 문장 보관소</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --panel: #fbfaf7;
+      --ink: #33362f;
+      --muted: #8b8e85;
+      --hairline: #dfded7;
+      --accent: #777f6b;
+      --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', Georgia, serif;
+      --sans: 'Pretendard', 'SUIT', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+    * {box-sizing: border-box}
+    html,body {margin:0; min-height:100%; background:var(--bg); color:var(--ink)}
+    body {font-family:var(--sans); -webkit-font-smoothing:antialiased}
+    button,input,select,textarea {font:inherit}
+    button {cursor:pointer}
+    button:focus-visible, input:focus-visible, select:focus-visible,[contenteditable]:focus-visible {outline:2px solid #81917b; outline-offset:4px}
+    .shell {min-height:100vh;display:grid;grid-template-columns:200px minmax(0,1fr)}
+    .sidebar {border-right:1px solid var(--hairline);background:#f5f4ef;min-height:100vh}
+    .main {min-width:0;min-height:100vh}
+    .view {min-height:100vh;animation:reveal .22s ease both}
+    @keyframes reveal {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    [hidden] {display:none!important}
+    .auth-inner{max-width:460px;margin:0 auto;padding:clamp(90px,15vh,155px) 30px 70px}
+    .boot-inner{max-width:460px;margin:0 auto;padding:clamp(120px,24vh,220px) 30px 70px;text-align:center}
+    .boot-inner .eyebrow{margin-bottom:19px}
+    .boot-message{color:#91958b;font-size:12px;line-height:1.9}
+    .auth-heading{font-family:var(--serif);font-size:39px;font-weight:600;line-height:1.45;letter-spacing:-.055em;margin:16px 0 12px}
+    .auth-description{font-size:13px;color:#8d9187;line-height:1.9;margin-bottom:38px}
+    .auth-field{display:flex;flex-direction:column;gap:8px;margin:17px 0;font-size:12px;color:#7b8279}
+    .auth-input{width:100%;padding:14px;border:1px solid #dbded5;border-radius:4px;background:#fff;color:var(--ink);font-size:14px}
+    .auth-primary{border:none;background:#627760;color:#fff;width:100%;border-radius:4px;padding:15px;font-size:13px;margin:10px 0;transition:background .2s}
+    .auth-primary:hover{background:#465c48}.auth-primary:disabled{opacity:.5;cursor:wait}
+    .auth-message{font-size:12px;color:#646e5d;line-height:1.75;white-space:pre-wrap;margin-top:12px;min-height:17px}
+    .auth-message.error{color:#b05b56}
+    .auth-note{font-size:11px;color:#a0a399;line-height:1.8;margin-top:22px}
+    .account-line{display:flex;gap:15px;align-items:center;justify-content:flex-end;margin:0 0 16px;font-size:11px;color:#9a9e94}
+    .account-line button,.text-action{background:none;border:0;text-decoration:underline;color:#787f73;font-size:11px;padding:3px}
+    .text-action:hover,.account-line button:hover{color:#354938}
+    .cloud-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .cloud-warning{max-width:1120px;margin:16px auto 0;padding:11px 17px;background:#f9eee6;border:1px solid #e9d8ca;color:#9b6551;font-size:12px;line-height:1.6;border-radius:4px}
+    .home-inner {max-width:1120px;padding:70px 72px 95px;margin:0 auto}
+    .eyebrow {font-size:11px;font-weight:650;letter-spacing:.18em;color:#8b9184;text-transform:uppercase}
+    .home-heading {margin:11px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(29px,3.2vw,42px);letter-spacing:-.045em;line-height:1.4}
+    .description {margin:13px 0 0;font-size:13px;color:#9a9b93;line-height:1.8}
+    .shelves {margin-top:70px;display:flex;flex-direction:column;gap:60px}
+    .shelf {position:relative;padding:0 12px 11px;min-height:236px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:end}
+    .shelf::after {content:"";height:5px;border-radius:3px;background:#c1bfb5;box-shadow:0 9px 15px rgba(75,67,54,.07);position:absolute;left:0;right:0;bottom:0}
+    .shelf::before {content:"";height:1px;background:#e8e6de;position:absolute;left:-4px;right:-4px;bottom:9px}
+    .slot {display:flex;justify-content:center;align-items:flex-end;min-width:0}
+    .book {position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;text-align:left;color:var(--book-text,#fff);width:min(100%,154px);height:var(--book-height,192px);padding:21px 17px 16px;border:1px solid rgba(31,33,29,.08);border-radius:2px 5px 1px 1px;background:var(--book-bg);box-shadow:3px 2px 0 rgba(40,38,28,.11), 7px 3px 9px rgba(40,38,28,.08);transition:transform .16s ease,box-shadow .16s ease;overflow:hidden}
+    .book:before {content:"";position:absolute;top:0;left:6px;bottom:0;width:1px;background:rgba(255,255,255,.16)}
+    .book:hover {transform:translateY(-8px);box-shadow:3px 7px 0 rgba(40,38,28,.1), 8px 13px 15px rgba(40,38,28,.11)}
+    .book::after {content:"";position:absolute;pointer-events:none;left:15%;width:100%;height:110%;top:25%;transform:rotate(30deg);border-left:1px solid rgba(255,255,255,.16)}
+    .book-category {font-size:9px;letter-spacing:.09em;opacity:.85}
+    .book-title {font-family:var(--serif);font-size:clamp(14px,1.4vw,18px);font-weight:600;line-height:1.45;letter-spacing:-.06em;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;position:relative;z-index:1}
+    .book-author {font-size:10px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .book-add {--book-bg:#f8f7f2;--book-text:#878a81;border:1.5px solid #adafa6;box-shadow:none;align-items:center;justify-content:center;gap:15px;border-radius:3px;height:184px;background:#f9f8f4}
+    .book-add:hover {background:#fff;box-shadow:3px 4px 9px rgba(40,38,28,.07)}
+    .book-add::before,.book-add::after {display:none}
+    .plus-ring {border:1.5px solid #9ca096;display:flex;align-items:center;justify-content:center;width:39px;height:39px;border-radius:50%;font-size:29px;line-height:1;font-weight:200;padding-bottom:3px}
+    .add-label {font-size:11px;letter-spacing:-.02em}
+    .ghost-book {height:var(--book-height,184px);width:min(100%,154px);border:1.5px solid #d2d2ca;border-radius:4px 7px 1px 1px;background:rgba(250,249,246,.4);opacity:.52;transform:rotate(var(--rot,0deg));transform-origin:bottom center}
+    .ghost-book:before {content:"";display:block;height:100%;border-left:1px solid rgba(180,182,174,.3);margin-left:8px}
+    .home-footer {margin-top:48px;display:flex;align-items:center;justify-content:space-between;color:#9c9e96;font-size:11px}
+    .home-footer .count {color:#73796e}
+    /* Editor */
+    .editor-head {height:80px;border-bottom:1px solid #e8e6e0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 52px}
+    .icon-btn {background:transparent;border:none;color:#71746c;display:flex;align-items:center;gap:9px;padding:11px 0;font-size:12px}
+    .icon-btn:hover {color:#222}
+    .head-actions {display:flex;align-items:center;gap:18px}
+    .save-indicator {font-size:11px;color:#9a9b95;white-space:nowrap;display:flex;align-items:center;gap:7px}
+    .save-dot {width:5px;height:5px;background:#a1ab96;border-radius:100%}
+    .sound-btn {border:1px solid #d8d9d1;border-radius:30px;padding:8px 11px;background:transparent;color:#767b71;font-size:11px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+    .sound-btn.on {color:#485b46;background:#f0f3eb;border-color:#c9d0c2}
+    .delete-btn {border:0;background:none;font-size:11px;color:#acaaa3;padding:8px 0}
+    .delete-btn:hover {color:#a44b4b}
+    .editor-content {max-width:790px;margin:auto;padding:80px 50px 130px}
+    .editor-kicker {font-size:11px;letter-spacing:.11em;color:#9a9d92;margin-bottom:29px}
+    .title-input {background:none;border:0;outline:none!important;width:100%;padding:0;resize:none;display:block;font-family:var(--serif);font-weight:600;color:#383b33;line-height:1.4;font-size:clamp(31px,3.4vw,43px);letter-spacing:-.05em}
+    .title-input::placeholder {color:#bcbeb6}
+    .meta {margin:26px 0 37px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+    .meta-field {display:flex;align-items:center;gap:8px;font-size:12px;color:#9fa098}
+    .meta-field label {color:#a8a9a1;white-space:nowrap}
+    .meta-field input,.meta-field select {background:transparent;border:0;outline:0;color:#64695f;font-size:12px;padding:3px;min-width:0;max-width:180px}
+    .meta-field input::placeholder {color:#b5b6af}
+    .meta-field select {cursor:pointer}
+    .editor-rule {height:1px;background:#e7e6df;margin-bottom:35px}
+    .writing-area {min-height:390px;font-family:var(--serif);font-size:17px;line-height:2.25;letter-spacing:-.015em;color:#474940;outline:none!important;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:#788a78}
+    .writing-area:empty:before {content:attr(data-placeholder);color:#b6b7ae;pointer-events:none}
+    .editor-bottom {border-top:1px solid #eeece7;margin-top:60px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;color:#a2a49b;font-size:11px;gap:12px}
+    .help {color:#93978d;line-height:1.7}
+    .sound-tip {font-size:10px;color:#afb1a8;margin-left:1px}
+    @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head{padding:0 30px}.shelf{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
+    @media(max-width:680px) {.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{padding:0 18px;height:66px}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="추후 기능이 추가될 메뉴 영역"></aside>
+    <main class="main">
+      <section class="view" id="boot-view" aria-live="polite">
+        <div class="boot-inner"><div class="eyebrow">MY TRANSCRIPTION SHELF</div><p class="boot-message">나의 서가를 불러오는 중…</p></div>
+      </section>
+      <section class="view" id="auth-view" hidden>
+        <div class="auth-inner">
+          <div class="eyebrow">MY TRANSCRIPTION SHELF</div>
+          <h1 class="auth-heading">나만의 문장 보관소</h1>
+          <p class="auth-description">내 서가에 처음 접속할 때만 로그인하세요.<br>이 브라우저에서는 로그인 상태를 유지해 다음부터 바로 서가가 열립니다.</p>
+          <form id="auth-form">
+            <label class="auth-field">이메일<input class="auth-input" type="email" id="auth-email" autocomplete="email" placeholder="example@email.com" required></label>
+            <label class="auth-field">비밀번호<input class="auth-input" type="password" id="auth-password" autocomplete="current-password" placeholder="비밀번호" required></label>
+            <button class="auth-primary" id="auth-submit" type="submit">내 서가 열기</button>
+            <div class="auth-message" role="status" id="auth-message"></div>
+          </form>
+          <p class="auth-note">개인 전용 서가입니다. 로그인 정보는 이 브라우저에 유지되며, 로그아웃하거나 브라우저 저장 데이터를 삭제하면 다시 로그인해야 합니다.</p>
+        </div>
+      </section>
+      <section class="view" id="home-view" hidden>
+        <div class="home-inner">
+          <div class="account-line"><span id="account-email"></span><button type="button" id="logout-btn">로그아웃</button></div>
+          <div class="eyebrow">MY TRANSCRIPTION SHELF · CLOUD</div>
+          <h1 class="home-heading">문장을 모으는 서가</h1>
+          <p class="description">책에서 만난 문장과 오래 간직하고 싶은 글을, 한 글자씩 옮겨 적는 공간.</p>
+          <div class="shelves" id="shelves" aria-label="필사 글 목록"></div>
+          <div class="home-footer"><span>선반에 놓인 책을 누르면 필사 페이지가 열립니다.</span><span class="count" id="book-count">0개의 기록</span></div>
+          <div class="cloud-actions" style="margin-top:20px"><button type="button" class="text-action" id="export-btn">기록 백업하기 (JSON)</button><button type="button" class="text-action" id="import-local-btn" hidden>이전 브라우저 기록 가져오기</button></div>
+        </div>
+      </section>
+      <section class="view" id="editor-view" hidden>
+        <header class="editor-head">
+          <button class="icon-btn" id="back-btn" type="button"><span aria-hidden="true" style="font-size:18px">←</span> 서가로 돌아가기</button>
+          <div class="head-actions">
+            <div class="save-indicator"><span class="save-dot"></span><span id="save-label">자동 저장됨</span></div>
+            <button type="button" class="sound-btn on" id="sound-btn" aria-pressed="true"><span id="sound-icon">♫</span><span id="sound-label">타자기 소리 켜짐</span></button>
+            <button class="delete-btn" id="delete-btn" type="button">삭제</button>
+          </div>
+        </header>
+        <div class="editor-content">
+          <div class="editor-kicker">TRANSCRIPTION NOTE</div>
+          <input class="title-input" id="note-title" type="text" placeholder="제목 없음" aria-label="글 제목" maxlength="120" autocomplete="off" />
+          <div class="meta">
+            <div class="meta-field"><label for="note-kind">유형</label><select id="note-kind"><option value="책">책</option><option value="칼럼">칼럼</option><option value="기타">기타</option></select></div>
+            <div class="meta-field"><label for="note-author">저자</label><input id="note-author" type="text" placeholder="저자 입력" maxlength="70" autocomplete="off" /></div>
+            <div class="meta-field"><label for="note-source">출처</label><input id="note-source" type="text" placeholder="출처 또는 링크" maxlength="250" autocomplete="off" /></div>
+          </div>
+          <div class="editor-rule"></div>
+          <div id="note-body" class="writing-area" role="textbox" aria-label="필사 내용" aria-multiline="true" contenteditable="plaintext-only" spellcheck="false" data-placeholder="마음에 남은 문장을 이곳에 옮겨 적어보세요..."></div>
+          <div class="editor-bottom"><span class="help">급하지 않게, 문장의 속도로 써 내려가세요.</span><span id="char-count">0자</span></div>
+          <p class="sound-tip">* 타자기 효과음은 이 페이지에서 직접 타이핑할 때 재생됩니다. 음소거 버튼으로 끌 수 있어요.</p>
+        </div>
+      </section>
+      <div id="cloud-warning" class="cloud-warning" hidden role="alert"></div>
+    </main>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  'use strict';
+  const PROJECT_URL = 'https://wnqamuykphcunnyykkeg.supabase.co';
+  const PUBLISHABLE_KEY = 'sb_publishable_qVrLwdecuWY6ad5CF8ssow_X4-0wVQp';
+  const STORAGE_KEY = 'my-transcription-bookshelf-v1';
+  const SOUND_KEY = 'my-transcription-sound-v1';
+  const el = (id) => document.getElementById(id);
+  const home = el('home-view'), editor = el('editor-view'), authView = el('auth-view'), bootView = el('boot-view'), shelves = el('shelves');
+  const titleField = el('note-title'), kindField = el('note-kind'), authorField = el('note-author'), sourceField = el('note-source'), body = el('note-body');
+  const coverThemes = [
+    ['#647265','#f6f5e9'],['#c9b6a0','#3e4039'],['#78878b','#f7f4e9'],['#c3c4ae','#3e4c46'],
+    ['#977e70','#fff8ee'],['#959a80','#faf8eb'],['#c4bcb1','#41433c'],['#797d78','#f7f6f0'],
+    ['#aab6b5','#38413e'],['#bda58f','#403c36']
+  ];
+  const client = window.supabase?.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'transcription-shelf-auth-v1'}});
+  let docs=[], activeId=null, user=null, soundOn=true, loading=false;
+  let saveTimer=null, lastClickAt=0, audioCtx=null, noiseBuffer=null;
+  let accessGeneration=0, loadingUserId=null;
+  const writeChains = new Map();
+  const pendingDrafts = new Map();
+  const storageKey = (id)=>'transcription-pending-cloud-v1-'+id;
+  try {soundOn = localStorage.getItem(SOUND_KEY)!=='false';}catch(e){}
+  const warning = el('cloud-warning');
+  const say = (msg,isError=false)=>{el('auth-message').textContent=msg;el('auth-message').classList.toggle('error',isError)};
+  const setStatus = (msg)=>{el('save-label').textContent=msg};
+  function showWarning(message){warning.textContent=message;warning.hidden=!message}
+  function showAuth(message=''){
+    activeId=null;docs=[];renderShelves();
+    home.hidden=true;editor.hidden=true;bootView.hidden=true;authView.hidden=false;showWarning('');
+    say(message);
+  }
+  async function loadBooks() {
+    if(!user || !client)return;
+    const generation=accessGeneration;
+    showWarning('');
+    const {data,error}=await client.from('transcriptions')
+      .select('id,title,kind,author,source,content,cover_color,created_at,updated_at')
+      .eq('user_id',user.id).order('created_at',{ascending:true});
+    if(generation!==accessGeneration || !user)return;
+    if(error){
+      showWarning('데이터를 읽지 못했습니다. Supabase SQL Editor에서 이전에 안내한 테이블 생성 SQL이 성공했는지 확인해 주세요. ('+error.message+')');
+      docs=[];
+    }else{
+      docs=(data||[]).map((d,i)=>({id:d.id,title:d.title==='제목 없음'?'':d.title||'',kind:d.kind||'책',author:d.author||'',source:d.source||'',content:d.content||'',createdAt:Date.parse(d.created_at)||Date.now(),updatedAt:Date.parse(d.updated_at)||Date.now(),theme:Math.max(0,coverThemes.findIndex(t=>t[0].toLowerCase()===(d.cover_color||'').toLowerCase()))%coverThemes.length}));
+      // Keep unsaved local drafts if cloud saving previously failed.
+      let recovered=0;
+      try {
+        const cached=JSON.parse(localStorage.getItem(storageKey(user.id))||'[]');
+        if(Array.isArray(cached))for(const draft of cached){
+          if(!draft?.id)continue;
+          const index=docs.findIndex(d=>d.id===draft.id);
+          if(index<0 || (draft.updatedAt||0)>(docs[index].updatedAt||0)){
+            if(index>=0)docs[index]=draft;else docs.push(draft);
+            pendingDrafts.set(draft.id,draft);recovered++;
+          }
+        }
+      } catch(e){}
+      if(recovered)showWarning('저장이 완료되지 않은 로컬 임시 글 '+recovered+'개를 복구했습니다. 글을 열고 수정하면 클라우드 저장을 다시 시도합니다.');
+    }
+    renderShelves();
+    el('import-local-btn').hidden=!readLegacy().length;
+    bootView.hidden=true;authView.hidden=true;editor.hidden=true;home.hidden=false;
+    el('account-email').textContent=user.email||'내 계정';
+  }
+  function readLegacy(){
+    try {const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(v)?v.filter(d=>d&&typeof d.id==='string'):[];}catch(e){return []}
+  }
+  async function initializeUser(nextUser){
+    if(nextUser && user?.id===nextUser.id && (loadingUserId===nextUser.id || !home.hidden || !editor.hidden))return;
+    accessGeneration++;
+    user=nextUser||null;
+    pendingDrafts.clear();writeChains.clear();
+    if(!user){loadingUserId=null;showAuth();return;}
+    loadingUserId=user.id;
+    try{await loadBooks();}
+    finally{if(loadingUserId===nextUser.id)loadingUserId=null;}
+  }
+  function normalizeError(e){
+    const message=String(e?.message||e||'알 수 없는 오류');
+    if(/Invalid login credentials/i.test(message))return '이메일 또는 비밀번호가 올바르지 않아요.';
+    if(/Email not confirmed/i.test(message))return '이메일 인증이 필요합니다. 받은 메일함을 확인해 주세요.';
+    if(/rate limit/i.test(message))return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+    return message;
+  }
+  function makeId(){return ((typeof crypto!=='undefined' && typeof crypto.randomUUID==='function' ? crypto.randomUUID() : null) || 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));}
+  function current(){return docs.find(d=>d.id===activeId);}
+  function rowData(d){return {id:d.id,user_id:user.id,title:d.title?.trim()||'제목 없음',kind:d.kind||'책',author:d.author||'',source:d.source||'',content:d.content||'',cover_color:coverThemes[d.theme%coverThemes.length]?.[0]||coverThemes[0][0],created_at:new Date(d.createdAt).toISOString(),updated_at:new Date(d.updatedAt).toISOString()};}
+  function savePendingDraft(d){
+    if(!user)return;
+    pendingDrafts.set(d.id,structuredClone(d));
+    try{localStorage.setItem(storageKey(user.id),JSON.stringify(Array.from(pendingDrafts.values())))}catch(e){}
+  }
+  function clearPendingDraft(id){
+    if(!user)return;
+    pendingDrafts.delete(id);
+    try{if(pendingDrafts.size)localStorage.setItem(storageKey(user.id),JSON.stringify(Array.from(pendingDrafts.values())));else localStorage.removeItem(storageKey(user.id));}catch(e){}
+  }
+  function saveNote(d){
+    if(!user || !client)return Promise.resolve(false);
+    const snapshot=structuredClone(d), row=rowData(snapshot), person=user.id;
+    const previous=writeChains.get(d.id)||Promise.resolve();
+    const operation=previous.catch(()=>{}).then(async()=>{
+      if(!user || user.id!==person)return false;
+      const {error}=await client.from('transcriptions').upsert(row,{onConflict:'id'});
+      if(error)throw error;
+      if(user?.id===person){
+        const draft=pendingDrafts.get(d.id);
+        if(draft && draft.updatedAt<=snapshot.updatedAt)clearPendingDraft(d.id);
+        if(activeId===d.id && !pendingDrafts.has(d.id))setStatus('클라우드 저장됨');
+      }
+      return true;
+    }).catch(error=>{
+      if(user?.id===person){
+        if(activeId===d.id)setStatus('저장 실패 · 다시 입력하면 재시도');
+        showWarning('클라우드 저장 실패: '+normalizeError(error)+' · 기록은 이 기기에 임시 보관했습니다.');
+      }
+      return false;
+    });
+    writeChains.set(d.id,operation);
+    return operation;
+  }
+  function queueSave(){
+    const d=current();if(!d)return;
+    d.title=titleField.value;d.kind=kindField.value;d.author=authorField.value;d.source=sourceField.value;
+    d.content=body.innerText||'';d.updatedAt=Math.max(Date.now(),(d.updatedAt||0)+1);updateCount();savePendingDraft(d);
+    setStatus('클라우드 저장 중…');clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{saveTimer=null;saveNote(d);},550);
+  }
+  function flushSave(){
+    if(!saveTimer)return;
+    clearTimeout(saveTimer);saveTimer=null;
+    const d=current();if(d)saveNote(d);
+  }
+  async function createNote(){
+    if(!user)return;
+    flushSave();
+    const d={id:makeId(),title:'',kind:'책',author:'',source:'',content:'',createdAt:Date.now(),updatedAt:Date.now(),theme:docs.length%coverThemes.length};
+    docs.push(d);savePendingDraft(d);openNote(d.id,true);setStatus('클라우드 저장 중…');
+    await saveNote(d);
+  }
+  function makeBook(d,i){
+    const slot=document.createElement('div');slot.className='slot';
+    const book=document.createElement('button');book.type='button';book.className='book';
+    const theme=coverThemes[(Number.isInteger(d.theme)?d.theme:i)%coverThemes.length];
+    book.style.setProperty('--book-bg',theme[0]);book.style.setProperty('--book-text',theme[1]);
+    book.style.setProperty('--book-height',(178+(i*17)%31)+'px');
+    const k=document.createElement('span');k.className='book-category';k.textContent=d.kind||'책';
+    const t=document.createElement('span');t.className='book-title';t.textContent=d.title?.trim()||'제목 없는 글';
+    const a=document.createElement('span');a.className='book-author';a.textContent=d.author?.trim()||'나의 필사';
+    book.append(k,t,a);book.setAttribute('aria-label',(d.title?.trim()||'제목 없는 글')+' 편집하기');
+    book.addEventListener('click',()=>openNote(d.id));slot.append(book);return slot;
+  }
+  function makePlus(){
+    const slot=document.createElement('div');slot.className='slot';
+    const btn=document.createElement('button');btn.type='button';btn.className='book book-add';btn.setAttribute('aria-label','새 필사 작성');
+    const circle=document.createElement('span');circle.className='plus-ring';circle.textContent='+';circle.setAttribute('aria-hidden','true');
+    const lbl=document.createElement('span');lbl.className='add-label';lbl.textContent='새 필사';
+    btn.append(circle,lbl);btn.addEventListener('click',createNote);slot.append(btn);return slot;
+  }
+  function makeGhost(i){
+    const slot=document.createElement('div');slot.className='slot';
+    const ghost=document.createElement('div');ghost.className='ghost-book';ghost.setAttribute('aria-hidden','true');
+    ghost.style.setProperty('--book-height',(159+(i*13)%44)+'px');ghost.style.setProperty('--rot',((i%3)-1)*.7+'deg');slot.append(ghost);return slot;
+  }
+  function renderShelves(){
+    shelves.replaceChildren();
+    const components=docs.map((d,i)=>makeBook(d,i));components.push(makePlus());
+    const rows=Math.max(2,Math.ceil(components.length/4));
+    for(let r=0;r<rows;r++){
+      const shelf=document.createElement('div');shelf.className='shelf';
+      for(let j=0;j<4;j++){const at=r*4+j;shelf.append(components[at]||makeGhost(at));}
+      shelves.append(shelf);
+    }
+    el('book-count').textContent=docs.length+'개의 기록';
+  }
+  function showHome(){flushSave();activeId=null;editor.hidden=true;authView.hidden=true;home.hidden=false;renderShelves();window.scrollTo({top:0,behavior:'instant'});}
+  function openNote(id,focus=false){
+    flushSave();activeId=id;const d=current();if(!d)return;
+    titleField.value=d.title||'';kindField.value=d.kind||'책';authorField.value=d.author||'';sourceField.value=d.source||'';
+    body.textContent=d.content||'';updateCount();updateSoundButton();
+    bootView.hidden=true;authView.hidden=true;home.hidden=true;editor.hidden=false;window.scrollTo({top:0,behavior:'instant'});
+    setStatus(pendingDrafts.has(d.id)?'클라우드 저장 중…':'클라우드 저장됨');
+    if(pendingDrafts.has(d.id))saveNote(d);
+    if(focus)requestAnimationFrame(()=>titleField.focus());
+  }
+  function updateCount(){el('char-count').textContent=(body.innerText||'').length.toLocaleString('ko-KR')+'자';}
+  async function deleteNote(){
+    const d=current();if(!d||!user)return;
+    if(!window.confirm('이 필사 기록을 삭제할까요? 클라우드에서도 삭제되며 복구할 수 없습니다.'))return;
+    clearTimeout(saveTimer);saveTimer=null;
+    setStatus('삭제 중…');
+    await (writeChains.get(d.id)||Promise.resolve());
+    const {error}=await client.from('transcriptions').delete().eq('id',d.id).eq('user_id',user.id);
+    if(error){setStatus('삭제 실패');showWarning('삭제 실패: '+normalizeError(error));return;}
+    docs=docs.filter(x=>x.id!==d.id);clearPendingDraft(d.id);activeId=null;showHome();
+  }
+  function updateSoundButton(){
+    el('sound-btn').classList.toggle('on',soundOn);
+    el('sound-btn').setAttribute('aria-pressed',String(soundOn));
+    el('sound-label').textContent=soundOn?'타자기 소리 켜짐':'타자기 소리 꺼짐';
+    el('sound-icon').textContent=soundOn?'♫':'♪';
+  }
+  function setupAudio(){
+    if(!audioCtx){
+      const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;
+      audioCtx=new Ctx();const duration=.085;
+      noiseBuffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*duration),audioCtx.sampleRate);
+      const data=noiseBuffer.getChannelData(0);
+      for(let i=0;i<data.length;i++){const decay=Math.exp(-i/(data.length*.2));data[i]=(Math.random()*2-1)*decay;}
+    }
+    if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    return audioCtx;
+  }
+  function typeSound(isReturn=false){
+    if(!soundOn||editor.hidden)return;
+    const now=performance.now();if(now-lastClickAt<36)return;lastClickAt=now;
+    const ctx=setupAudio();if(!ctx||!noiseBuffer)return;
+    const t=ctx.currentTime;
+    const source=ctx.createBufferSource();source.buffer=noiseBuffer;
+    const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=isReturn?900:1450+Math.random()*550;filter.Q.value=.52;
+    const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(isReturn?.18:.14,t+.003);gain.gain.exponentialRampToValueAtTime(.0001,t+.064);
+    source.connect(filter).connect(gain).connect(ctx.destination);source.start(t);source.stop(t+.075);
+    const click=ctx.createOscillator(),low=ctx.createGain();click.type='triangle';click.frequency.setValueAtTime(isReturn?175:235,t);click.frequency.exponentialRampToValueAtTime(95,t+.028);
+    low.gain.setValueAtTime(.0001,t);low.gain.exponentialRampToValueAtTime(.048,t+.002);low.gain.exponentialRampToValueAtTime(.0001,t+.035);
+    click.connect(low).connect(ctx.destination);click.start(t);click.stop(t+.04);
+  }
+  function handleTyping(e){
+    if(soundOn)setupAudio();
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.isComposing||e.key==='Process'||e.key==='Unidentified')return;
+    if(e.key==='Enter'||e.key==='Backspace'||e.key==='Delete'||e.key===' '||e.key?.length===1)typeSound(e.key==='Enter');
+  }
+  let composing=false;
+  function onCompositionStart(){composing=true;}
+  function onCompositionUpdate(){if(composing)typeSound();}
+  function onCompositionEnd(){composing=false;queueSave();}
+  [titleField,authorField,sourceField,body].forEach(node=>{
+    node.addEventListener('keydown',handleTyping);
+    node.addEventListener('compositionstart',onCompositionStart);
+    node.addEventListener('compositionupdate',onCompositionUpdate);
+    node.addEventListener('compositionend',onCompositionEnd);
+    node.addEventListener('input',queueSave);
+  });
+  kindField.addEventListener('change',queueSave);
+  el('back-btn').addEventListener('click',showHome);
+  el('delete-btn').addEventListener('click',deleteNote);
+  el('sound-btn').addEventListener('click',()=>{
+    soundOn=!soundOn;updateSoundButton();
+    try{localStorage.setItem(SOUND_KEY,String(soundOn))}catch(e){}
+    if(soundOn){setupAudio();typeSound();}
+  });
+  el('auth-form').addEventListener('submit',async e=>{
+    e.preventDefault();if(loading||!client)return;
+    const email=el('auth-email').value.trim(),password=el('auth-password').value;
+    loading=true;el('auth-submit').disabled=true;say('로그인 중…');
+    try{
+      const {data,error}=await client.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      await initializeUser(data.user);
+      el('auth-password').value='';
+    }catch(error){say(normalizeError(error),true);}
+    finally{loading=false;el('auth-submit').disabled=false;}
+  });
+  el('logout-btn').addEventListener('click',async()=>{
+    flushSave();
+    await Promise.all(Array.from(writeChains.values()));
+    if(client){const {error}=await client.auth.signOut();if(error){showWarning('로그아웃 실패: '+normalizeError(error));return;}}
+    await initializeUser(null);
+  });
+  el('export-btn').addEventListener('click',()=>{
+    if(!user)return;
+    const exportData={version:2,exported_at:new Date().toISOString(),transcriptions:docs};
+    const file=new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='필사서가_백업_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  el('import-local-btn').addEventListener('click',async()=>{
+    if(!user)return;
+    const legacy=readLegacy();if(!legacy.length)return;
+    if(!window.confirm('이 브라우저의 기존 필사 '+legacy.length+'개를 현재 계정으로 가져올까요? (기존 자료는 삭제하지 않습니다.)'))return;
+    const existing=new Set(docs.map(d=>d.id));let added=0;
+    for(const old of legacy){
+      if(existing.has(old.id))continue;
+      const d={id:old.id,title:old.title||'',kind:old.kind||'책',author:old.author||'',source:old.source||'',content:old.content||'',createdAt:old.createdAt||Date.now(),updatedAt:old.updatedAt||Date.now(),theme:Number.isInteger(old.theme)?old.theme%coverThemes.length:added%coverThemes.length};
+      docs.push(d);existing.add(d.id);savePendingDraft(d);await saveNote(d);added++;
+    }
+    renderShelves();showWarning(added?added+'개 기록을 가져왔습니다. 저장 상태를 확인해 주세요.':'이미 가져온 글이거나 중복된 글입니다.');
+  });
+  window.addEventListener('pagehide',flushSave);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});
+  window.addEventListener('beforeunload',e=>{if(saveTimer){flushSave();e.preventDefault();e.returnValue='';}});
+  updateSoundButton();
+  if(!client){showAuth('인터넷 연결을 확인한 후 페이지를 새로고침해 주세요. Supabase 라이브러리를 불러오지 못했습니다.');return;}
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT')Promise.resolve().then(()=>initializeUser(null));
+    else if(event==='SIGNED_IN' && session?.user && user?.id!==session.user.id)Promise.resolve().then(()=>initializeUser(session.user));
+  });
+  client.auth.getSession().then(({data,error})=>{
+    if(error){showAuth('로그인 상태 확인 실패: '+normalizeError(error));return;}
+    initializeUser(data?.session?.user||null);
+  }).catch(error=>showAuth('연결 오류: '+normalizeError(error)));
+})();
+</script>
+</body>
+</html>
