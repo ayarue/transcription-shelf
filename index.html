@@ -84,22 +84,28 @@
     .delete-btn:hover {color:#a44b4b}
     .editor-content {max-width:790px;margin:auto;padding:80px 50px 130px}
     .editor-kicker {font-size:11px;letter-spacing:.11em;color:#9a9d92;margin-bottom:29px}
-    .title-input {background:none;border:0;outline:none!important;width:100%;padding:0;resize:none;display:block;font-family:var(--serif);font-weight:600;color:#383b33;line-height:1.4;font-size:clamp(31px,3.4vw,43px);letter-spacing:-.05em}
+    .title-input {background:none;border:0;outline:none!important;width:100%;height:auto;min-height:1.4em;padding:0;resize:none;display:block;overflow:hidden;font-family:var(--serif);font-weight:600;color:#383b33;line-height:1.4;font-size:clamp(31px,3.4vw,43px);letter-spacing:-.05em;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
     .title-input::placeholder {color:#bcbeb6}
-    .meta {margin:26px 0 37px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-    .meta-field {display:flex;align-items:center;gap:8px;font-size:12px;color:#9fa098}
+    .meta {margin:26px 0 37px;display:grid;grid-template-columns:max-content max-content minmax(0,1fr);align-items:center;gap:14px 24px}
+    .meta-field {display:flex;align-items:center;gap:8px;font-size:12px;color:#9fa098;min-width:0}
     .meta-field label {color:#a8a9a1;white-space:nowrap}
     .meta-field input,.meta-field select {background:transparent;border:0;outline:0;color:#64695f;font-size:12px;padding:3px;min-width:0;max-width:180px}
     .meta-field input::placeholder {color:#b5b6af}
     .meta-field select {cursor:pointer}
+    .meta-field--source input {flex:1;width:100%;min-width:0;max-width:none;text-overflow:clip}
     .editor-rule {height:1px;background:#e7e6df;margin-bottom:35px}
     .writing-area {min-height:390px;font-family:var(--serif);font-size:17px;line-height:2.25;letter-spacing:-.015em;color:#474940;outline:none!important;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:#788a78}
     .writing-area:empty:before {content:attr(data-placeholder);color:#b6b7ae;pointer-events:none}
     .editor-bottom {border-top:1px solid #eeece7;margin-top:60px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;color:#a2a49b;font-size:11px;gap:12px}
     .help {color:#93978d;line-height:1.7}
     .sound-tip {font-size:10px;color:#afb1a8;margin-left:1px}
+    /* Floating save-and-exit action stays in the visible viewport. */
+    .save-exit-btn {position:fixed;right:clamp(20px,3.5vw,52px);bottom:clamp(20px,3.5vw,42px);z-index:30;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid #aab0a3;border-radius:50%;background:rgba(250,249,246,.96);color:#647363;box-shadow:0 3px 16px rgba(30,43,32,.10);transition:background .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(7px)}
+    .save-exit-btn:hover {background:#e9eee5;transform:translateY(-2px);box-shadow:0 6px 19px rgba(30,43,32,.14)}
+    .save-exit-btn:disabled {opacity:.65;cursor:wait;transform:none}
+    .save-exit-btn svg {width:27px;height:27px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
     @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head{padding:0 30px}.shelf{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
-    @media(max-width:680px) {.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{padding:0 18px;height:66px}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
+    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{width:48px;height:48px;right:19px;bottom:19px}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{padding:0 18px;height:66px}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -146,11 +152,11 @@
         </header>
         <div class="editor-content">
           <div class="editor-kicker">TRANSCRIPTION NOTE</div>
-          <input class="title-input" id="note-title" type="text" placeholder="제목 없음" aria-label="글 제목" maxlength="120" autocomplete="off" />
+          <textarea class="title-input" id="note-title" rows="1" placeholder="제목 없음" aria-label="글 제목" maxlength="120" autocomplete="off" spellcheck="false"></textarea>
           <div class="meta">
             <div class="meta-field"><label for="note-kind">유형</label><select id="note-kind"><option value="책">책</option><option value="칼럼">칼럼</option><option value="기타">기타</option></select></div>
             <div class="meta-field"><label for="note-author">저자</label><input id="note-author" type="text" placeholder="저자 입력" maxlength="70" autocomplete="off" /></div>
-            <div class="meta-field"><label for="note-source">출처</label><input id="note-source" type="text" placeholder="출처 또는 링크" maxlength="250" autocomplete="off" /></div>
+            <div class="meta-field meta-field--source"><label for="note-source">출처</label><input id="note-source" type="text" placeholder="출처 또는 링크" maxlength="250" autocomplete="off" /></div>
           </div>
           <div class="editor-rule"></div>
           <div id="note-body" class="writing-area" role="textbox" aria-label="필사 내용" aria-multiline="true" contenteditable="plaintext-only" spellcheck="false" data-placeholder="마음에 남은 문장을 이곳에 옮겨 적어보세요..."></div>
@@ -158,6 +164,9 @@
           <p class="sound-tip">* 타자기 효과음은 이 페이지에서 직접 타이핑할 때 재생됩니다. 음소거 버튼으로 끌 수 있어요.</p>
         </div>
       </section>
+      <button type="button" class="save-exit-btn" id="save-exit-btn" hidden aria-label="저장하고 서가로 돌아가기" title="저장하고 서가로 돌아가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.2 4.6 4.5L19 7.4"/></svg>
+      </button>
       <div id="cloud-warning" class="cloud-warning" hidden role="alert"></div>
     </main>
   </div>
@@ -191,7 +200,7 @@
   function showWarning(message){warning.textContent=message;warning.hidden=!message}
   function showAuth(message=''){
     activeId=null;docs=[];renderShelves();
-    home.hidden=true;editor.hidden=true;bootView.hidden=true;authView.hidden=false;showWarning('');
+    home.hidden=true;editor.hidden=true;el('save-exit-btn').hidden=true;bootView.hidden=true;authView.hidden=false;showWarning('');
     say(message);
   }
   async function loadBooks() {
@@ -224,7 +233,7 @@
     }
     renderShelves();
     el('import-local-btn').hidden=!readLegacy().length;
-    bootView.hidden=true;authView.hidden=true;editor.hidden=true;home.hidden=false;
+    bootView.hidden=true;authView.hidden=true;editor.hidden=true;el('save-exit-btn').hidden=true;home.hidden=false;
     el('account-email').textContent=user.email||'내 계정';
   }
   function readLegacy(){
@@ -284,6 +293,11 @@
     writeChains.set(d.id,operation);
     return operation;
   }
+  // A textarea grows to fit titles of any length instead of cropping them to one line.
+  function resizeTitle(){
+    titleField.style.height='auto';
+    titleField.style.height=Math.ceil(titleField.scrollHeight)+'px';
+  }
   function queueSave(){
     const d=current();if(!d)return;
     d.title=titleField.value;d.kind=kindField.value;d.author=authorField.value;d.source=sourceField.value;
@@ -338,12 +352,33 @@
     }
     el('book-count').textContent=docs.length+'개의 기록';
   }
-  function showHome(){flushSave();activeId=null;editor.hidden=true;authView.hidden=true;home.hidden=false;renderShelves();window.scrollTo({top:0,behavior:'instant'});}
+  function showHome(){flushSave();activeId=null;editor.hidden=true;el('save-exit-btn').hidden=true;authView.hidden=true;home.hidden=false;renderShelves();window.scrollTo({top:0,behavior:'instant'});}
+  async function saveAndReturn(){
+    const d=current();if(!d||!user)return;
+    const btn=el('save-exit-btn');
+    if(btn.disabled)return;
+    btn.disabled=true;btn.setAttribute('aria-busy','true');
+    editor.classList.add('is-saving');
+    try {
+      // Collect the most recent edits, flush the debounce, then await the actual cloud write.
+      queueSave();flushSave();
+      const saved=await (writeChains.get(d.id)||Promise.resolve(false));
+      if(saved && !pendingDrafts.has(d.id)){
+        showHome();
+      }else{
+        setStatus('저장 실패 · 다시 시도해 주세요');
+        window.alert('클라우드 저장이 완료되지 않았어요. 글은 이 브라우저에 임시 보관되어 있습니다. 인터넷 연결을 확인하고 다시 눌러주세요.');
+      }
+    }finally{
+      btn.disabled=false;btn.removeAttribute('aria-busy');editor.classList.remove('is-saving');
+    }
+  }
   function openNote(id,focus=false){
     flushSave();activeId=id;const d=current();if(!d)return;
     titleField.value=d.title||'';kindField.value=d.kind||'책';authorField.value=d.author||'';sourceField.value=d.source||'';
     body.textContent=d.content||'';updateCount();updateSoundButton();
-    bootView.hidden=true;authView.hidden=true;home.hidden=true;editor.hidden=false;window.scrollTo({top:0,behavior:'instant'});
+    resizeTitle();requestAnimationFrame(resizeTitle);
+    bootView.hidden=true;authView.hidden=true;home.hidden=true;editor.hidden=false;el('save-exit-btn').hidden=false;window.scrollTo({top:0,behavior:'instant'});
     setStatus(pendingDrafts.has(d.id)?'클라우드 저장 중…':'클라우드 저장됨');
     if(pendingDrafts.has(d.id))saveNote(d);
     if(focus)requestAnimationFrame(()=>titleField.focus());
@@ -399,6 +434,13 @@
   function onCompositionStart(){composing=true;}
   function onCompositionUpdate(){if(composing)typeSound();}
   function onCompositionEnd(){composing=false;queueSave();}
+  titleField.addEventListener('input',resizeTitle);
+  titleField.addEventListener('keydown',e=>{
+    // Titles wrap visually, but Enter doesn't insert a manual paragraph break.
+    if(e.key==='Enter'&&!e.isComposing)e.preventDefault();
+  });
+  window.addEventListener('resize',()=>{if(!editor.hidden)resizeTitle();});
+  if(document.fonts?.ready)document.fonts.ready.then(()=>{if(!editor.hidden)resizeTitle();});
   [titleField,authorField,sourceField,body].forEach(node=>{
     node.addEventListener('keydown',handleTyping);
     node.addEventListener('compositionstart',onCompositionStart);
@@ -408,6 +450,7 @@
   });
   kindField.addEventListener('change',queueSave);
   el('back-btn').addEventListener('click',showHome);
+  el('save-exit-btn').addEventListener('click',saveAndReturn);
   el('delete-btn').addEventListener('click',deleteNote);
   el('sound-btn').addEventListener('click',()=>{
     soundOn=!soundOn;updateSoundButton();
