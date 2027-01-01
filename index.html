@@ -50,7 +50,16 @@
     .eyebrow {font-size:11px;font-weight:650;letter-spacing:.18em;color:#8b9184;text-transform:uppercase}
     .home-heading {margin:11px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(29px,3.2vw,42px);letter-spacing:-.045em;line-height:1.4}
     .description {margin:13px 0 0;font-size:13px;color:#9a9b93;line-height:1.8}
-    .shelves {margin-top:70px;display:flex;flex-direction:column;gap:60px}
+    /* Each shelf is followed by a full-width caption row (outside the book covers). */
+    .shelves {margin-top:70px;display:flex;flex-direction:column;gap:10px}
+    .shelf-unit {min-width:0}
+    .shelf-captions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:0 12px;align-items:start}
+    .shelf-caption-cell {display:flex;justify-content:center;min-width:0}
+    .shelf-caption {display:block;width:min(100%,var(--caption-width,154px));min-width:0;max-width:100%;padding:10px 0 0;border:0;background:transparent;text-align:left;color:#3f433d;cursor:pointer}
+    .shelf-caption:hover .shelf-caption-title {text-decoration:underline;text-decoration-color:#aeb5a8;text-underline-offset:3px}
+    .shelf-caption-title {display:block;line-height:1.5;font-size:12px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.035em}
+    .shelf-caption-date {display:block;color:#9b9f96;font-size:11px;line-height:1.5;margin-top:4px;font-variant-numeric:tabular-nums}
+    .shelf-caption:focus-visible{outline:2px solid #81917b;outline-offset:3px}
     .shelf {position:relative;padding:0 12px 11px;min-height:236px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:end}
     .shelf::after {content:"";height:5px;border-radius:3px;background:#c1bfb5;box-shadow:0 9px 15px rgba(75,67,54,.07);position:absolute;left:0;right:0;bottom:0}
     .shelf::before {content:"";height:1px;background:#e8e6de;position:absolute;left:-4px;right:-4px;bottom:9px}
@@ -133,8 +142,8 @@
     .cover-dialog-status.error {color:#aa534d}
     .edit-panel {position:fixed;right:max(70px,calc((100vw - 200px - 790px)/2 + 16px));top:clamp(180px,calc(40vh + 48px),438px);z-index:35;width:210px;padding:15px;background:#fbfaf7;border:1px solid #dedfd7;border-radius:6px;box-shadow:0 7px 22px rgba(30,40,30,.1);font-size:12px;color:#666d60;line-height:1.7}
     .edit-panel strong {display:block;font-size:12px;color:#384136;margin-bottom:4px}
-    @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head-inner{width:calc(100% - 100px)}.save-exit-btn,.editor-fab-tools{right:max(20px,calc((100vw - 115px - 790px)/2 - 32px))}.edit-panel{right:max(70px,calc((100vw - 115px - 790px)/2 + 16px))}.shelf{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
-    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{right:19px;bottom:19px}.editor-fab-tools{right:19px;top:clamp(135px,24vh,210px)}.edit-panel{right:67px;top:clamp(183px,calc(24vh + 48px),258px)}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{height:66px}.editor-head-inner{width:calc(100% - 48px)}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
+    @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head-inner{width:calc(100% - 100px)}.save-exit-btn,.editor-fab-tools{right:max(20px,calc((100vw - 115px - 790px)/2 - 32px))}.edit-panel{right:max(70px,calc((100vw - 115px - 790px)/2 + 16px))}.shelf,.shelf-captions{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
+    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{right:19px;bottom:19px}.editor-fab-tools{right:19px;top:clamp(135px,24vh,210px)}.edit-panel{right:67px;top:clamp(183px,calc(24vh + 48px),258px)}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:10px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.shelf-captions{padding:0 2px;gap:8px}.shelf-caption{padding-top:8px}.shelf-caption-title{font-size:10px;line-height:1.4}.shelf-caption-date{font-size:9px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{height:66px}.editor-head-inner{width:calc(100% - 48px)}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -530,10 +539,11 @@
             if(Number.isFinite(ratio) && ratio>0){
               book.style.setProperty('--cover-ratio',String(ratio));
               book.style.setProperty('--cover-width',(targetHeight*ratio)+'px');
+              if(slot._captionCell)slot._captionCell.style.setProperty('--caption-width',(targetHeight*ratio)+'px');
             }
             book.classList.add('has-cover');
           };
-          img.onerror=()=>{book.classList.remove('has-cover');img.remove();};
+          img.onerror=()=>{book.classList.remove('has-cover');slot._captionCell?.style.removeProperty('--caption-width');img.remove();};
           img.src=url;book.prepend(img);
         }
       });
@@ -553,14 +563,38 @@
     const ghost=document.createElement('div');ghost.className='ghost-book';ghost.setAttribute('aria-hidden','true');
     ghost.style.setProperty('--book-height',(159+(i*13)%44)+'px');ghost.style.setProperty('--rot',((i%3)-1)*.7+'deg');slot.append(ghost);return slot;
   }
+  const shelfDateFormatter=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+  function shelfDate(timestamp){
+    const parts=Object.fromEntries(shelfDateFormatter.formatToParts(new Date(timestamp)).map(p=>[p.type,p.value]));
+    return `${parts.year}.${parts.month}.${parts.day}`;
+  }
   function renderShelves(){
     shelves.replaceChildren();
     const components=docs.map((d,i)=>makeBook(d,i));components.push(makePlus());
     const rows=Math.max(2,Math.ceil(components.length/4));
     for(let r=0;r<rows;r++){
+      const unit=document.createElement('div');unit.className='shelf-unit';
       const shelf=document.createElement('div');shelf.className='shelf';
-      for(let j=0;j<4;j++){const at=r*4+j;shelf.append(components[at]||makeGhost(at));}
-      shelves.append(shelf);
+      const captions=document.createElement('div');captions.className='shelf-captions';
+      for(let j=0;j<4;j++){
+        const at=r*4+j,slot=components[at]||makeGhost(at);
+        shelf.append(slot);
+        const cell=document.createElement('div');cell.className='shelf-caption-cell';
+        if(at<docs.length){
+          const d=docs[at];
+          const caption=document.createElement('button');caption.type='button';caption.className='shelf-caption';
+          const title=document.createElement('span');title.className='shelf-caption-title';title.textContent=d.title?.trim()||'제목 없는 글';
+          const date=document.createElement('time');date.className='shelf-caption-date';date.dateTime=new Date(d.createdAt).toISOString();date.textContent=shelfDate(d.createdAt);
+          caption.append(title,date);
+          caption.setAttribute('aria-label',`${title.textContent}, ${date.textContent} · 글 열기`);
+          caption.addEventListener('click',()=>openNote(d.id));
+          cell.append(caption);
+          // Async cover loads later. Keep the caption aligned to the resized cover.
+          slot._captionCell=cell;
+        }
+        captions.append(cell);
+      }
+      unit.append(shelf,captions);shelves.append(unit);
     }
     el('book-count').textContent=docs.length+'개의 기록';
   }
