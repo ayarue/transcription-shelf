@@ -56,6 +56,10 @@
     .shelf::before {content:"";height:1px;background:#e8e6de;position:absolute;left:-4px;right:-4px;bottom:9px}
     .slot {display:flex;justify-content:center;align-items:flex-end;min-width:0}
     .book {position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;text-align:left;color:var(--book-text,#fff);width:min(100%,154px);height:var(--book-height,192px);padding:21px 17px 16px;border:1px solid rgba(31,33,29,.08);border-radius:2px 5px 1px 1px;background:var(--book-bg);box-shadow:3px 2px 0 rgba(40,38,28,.11), 7px 3px 9px rgba(40,38,28,.08);transition:transform .16s ease,box-shadow .16s ease;overflow:hidden}
+    /* A supplied book cover becomes the visible shelf cover. */
+    .book.has-cover::before,.book.has-cover::after {display:none}
+    .book.has-cover .book-category,.book.has-cover .book-title,.book.has-cover .book-author {display:none}
+    .book-cover-img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
     .book:before {content:"";position:absolute;top:0;left:6px;bottom:0;width:1px;background:rgba(255,255,255,.16)}
     .book:hover {transform:translateY(-8px);box-shadow:3px 7px 0 rgba(40,38,28,.1), 8px 13px 15px rgba(40,38,28,.11)}
     .book::after {content:"";position:absolute;pointer-events:none;left:15%;width:100%;height:110%;top:25%;transform:rotate(30deg);border-left:1px solid rgba(255,255,255,.16)}
@@ -101,13 +105,34 @@
     .editor-bottom {border-top:1px solid #eeece7;margin-top:60px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;color:#a2a49b;font-size:11px;gap:12px}
     .help {color:#93978d;line-height:1.7}
     .sound-tip {font-size:10px;color:#afb1a8;margin-left:1px}
-    /* Floating save-and-exit action stays in the visible viewport. */
-    .save-exit-btn {position:fixed;right:max(20px,calc((100vw - 200px - 790px)/2 - 32px));bottom:clamp(20px,3.5vw,42px);z-index:30;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid #aab0a3;border-radius:50%;background:rgba(250,249,246,.96);color:#647363;box-shadow:0 3px 16px rgba(30,43,32,.10);transition:background .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(7px)}
-    .save-exit-btn:hover {background:#e9eee5;transform:translateY(-2px);box-shadow:0 6px 19px rgba(30,43,32,.14)}
-    .save-exit-btn:disabled {opacity:.65;cursor:wait;transform:none}
-    .save-exit-btn svg {width:27px;height:27px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-    @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head-inner{width:calc(100% - 100px)}.save-exit-btn{right:max(20px,calc((100vw - 115px - 790px)/2 - 32px))}.shelf{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
-    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{width:48px;height:48px;right:19px;bottom:19px}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{height:66px}.editor-head-inner{width:calc(100% - 48px)}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
+    /* All editor floating actions share the same right edge. */
+    .fab-button {position:fixed;right:max(20px,calc((100vw - 200px - 790px)/2 - 32px));z-index:30;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #c7c9c0;border-radius:50%;background:rgba(250,249,246,.97);color:#555d53;box-shadow:0 3px 12px rgba(30,43,32,.08);transition:background .2s,transform .2s,border-color .2s;backdrop-filter:blur(7px)}
+    .fab-button:hover {background:#ecf1e8;transform:translateY(-1px);border-color:#a7b4a5}
+    .fab-button:disabled {opacity:.6;cursor:wait;transform:none}
+    .fab-button:focus-visible {outline:2px solid #81917b;outline-offset:4px}
+    .fab-button svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .editor-fab-tools {position:fixed;right:max(20px,calc((100vw - 200px - 790px)/2 - 32px));top:clamp(140px,40vh,390px);display:flex;flex-direction:column;gap:8px;z-index:30}
+    .editor-fab-tools .fab-button {position:static;right:auto}
+    .save-exit-btn {bottom:clamp(20px,3.5vw,42px)}
+    .fab-button[aria-expanded="true"] {background:#e7ede3;border-color:#84977f}
+    .cover-dialog[hidden],.edit-panel[hidden] {display:none!important}
+    .cover-dialog {position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(31,37,29,.35)}
+    .cover-dialog-card {width:min(100%,365px);background:#fbfaf7;border:1px solid #dfded7;border-radius:10px;padding:25px;box-shadow:0 16px 55px rgba(40,46,38,.18);position:relative}
+    .dialog-title {margin:0 0 9px;font-family:var(--serif);font-weight:600;font-size:22px}
+    .dialog-description {color:#81867d;font-size:12px;line-height:1.8;margin:0 0 18px}
+    .cover-preview {background:#eeeee8;border:1px dashed #d7d7cd;width:132px;height:176px;margin:0 auto 20px;display:grid;place-items:center;font-family:var(--serif);font-size:13px;color:#a4a79d;text-align:center;overflow:hidden}
+    .cover-preview img {width:100%;height:100%;object-fit:cover}
+    .cover-dialog-actions {display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    .cover-dialog-actions button {background:#f9f8f4;border:1px solid #dadcd3;padding:10px 12px;border-radius:4px;font-size:12px;color:#586253;min-height:38px}
+    .cover-dialog-actions button.primary {background:#6a7966;color:#fff;border-color:#6a7966}
+    .cover-dialog-actions button.danger {color:#a15f52}
+    .cover-dialog-actions button:disabled {opacity:.55;cursor:wait}
+    .cover-dialog-status {font-size:11px;line-height:1.6;text-align:center;color:#74836e;min-height:16px;margin:12px 0 0}
+    .cover-dialog-status.error {color:#aa534d}
+    .edit-panel {position:fixed;right:max(70px,calc((100vw - 200px - 790px)/2 + 16px));top:clamp(180px,calc(40vh + 48px),438px);z-index:35;width:210px;padding:15px;background:#fbfaf7;border:1px solid #dedfd7;border-radius:6px;box-shadow:0 7px 22px rgba(30,40,30,.1);font-size:12px;color:#666d60;line-height:1.7}
+    .edit-panel strong {display:block;font-size:12px;color:#384136;margin-bottom:4px}
+    @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head-inner{width:calc(100% - 100px)}.save-exit-btn,.editor-fab-tools{right:max(20px,calc((100vw - 115px - 790px)/2 - 32px))}.edit-panel{right:max(70px,calc((100vw - 115px - 790px)/2 + 16px))}.shelf{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
+    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{right:19px;bottom:19px}.editor-fab-tools{right:19px;top:clamp(135px,24vh,210px)}.edit-panel{right:67px;top:clamp(183px,calc(24vh + 48px),258px)}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{height:66px}.editor-head-inner{width:calc(100% - 48px)}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -168,9 +193,32 @@
           <p class="sound-tip">* 타자기 효과음은 이 페이지에서 직접 타이핑할 때 재생됩니다. 음소거 버튼으로 끌 수 있어요.</p>
         </div>
       </section>
-      <button type="button" class="save-exit-btn" id="save-exit-btn" hidden aria-label="저장하고 서가로 돌아가기" title="저장하고 서가로 돌아가기">
+      <div class="editor-fab-tools" id="editor-fab-tools" hidden>
+        <button class="fab-button" id="cover-fab" type="button" aria-label="책 표지 이미지 추가" title="책 표지 이미지 추가">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.8" cy="9" r="1.5"/><path d="m4 17 5.2-5 3.5 3.2 3.5-3.5 4.2 4.5"/></svg>
+        </button>
+        <button class="fab-button" id="edit-fab" type="button" aria-label="본문 텍스트 편집 도구" title="본문 텍스트 편집 도구" aria-expanded="false" aria-controls="edit-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 5.1 18.9 9.8M4 20l4.7-.9L19.1 8.7a2.1 2.1 0 0 0-3-3L5.8 16z"/></svg>
+        </button>
+      </div>
+      <div class="edit-panel" id="edit-panel" role="status" hidden><strong>본문 편집 도구</strong>굵게 · 밑줄 등 세부 편집 기능은 다음 업데이트에서 추가할 예정입니다.</div>
+      <button type="button" class="fab-button save-exit-btn" id="save-exit-btn" hidden aria-label="저장하고 서가로 돌아가기" title="저장하고 서가로 돌아가기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.2 4.6 4.5L19 7.4"/></svg>
       </button>
+      <div class="cover-dialog" id="cover-dialog" role="dialog" aria-modal="true" aria-labelledby="cover-dialog-title" hidden>
+        <div class="cover-dialog-card">
+          <h2 id="cover-dialog-title" class="dialog-title">책 표지 이미지</h2>
+          <p class="dialog-description">이미지를 선택하면 서가의 책 표지로 적용하고 클라우드에 저장합니다.</p>
+          <div class="cover-preview" id="cover-preview">아직 등록된<br>표지가 없어요</div>
+          <input type="file" id="cover-file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+          <div class="cover-dialog-actions">
+            <button type="button" class="primary" id="cover-select-btn">이미지 선택</button>
+            <button type="button" class="danger" id="cover-remove-btn" hidden>표지 삭제</button>
+            <button type="button" id="cover-close-btn">닫기</button>
+          </div>
+          <p class="cover-dialog-status" id="cover-dialog-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
       <div id="cloud-warning" class="cloud-warning" hidden role="alert"></div>
     </main>
   </div>
@@ -181,6 +229,7 @@
   const PROJECT_URL = 'https://wnqamuykphcunnyykkeg.supabase.co';
   const PUBLISHABLE_KEY = 'sb_publishable_qVrLwdecuWY6ad5CF8ssow_X4-0wVQp';
   const STORAGE_KEY = 'my-transcription-bookshelf-v1';
+  const COVER_BUCKET = 'transcription-covers';
   const SOUND_KEY = 'my-transcription-sound-v1';
   const el = (id) => document.getElementById(id);
   const home = el('home-view'), editor = el('editor-view'), authView = el('auth-view'), bootView = el('boot-view'), shelves = el('shelves');
@@ -193,7 +242,8 @@
   const client = window.supabase?.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'transcription-shelf-auth-v1'}});
   let docs=[], activeId=null, user=null, soundOn=true, loading=false;
   let saveTimer=null, lastClickAt=0, audioCtx=null, noiseBuffer=null;
-  let accessGeneration=0, loadingUserId=null;
+  let accessGeneration=0, loadingUserId=null, coverSupport=true, coverBusy=false;
+  const coverUrlCache = new Map();
   const writeChains = new Map();
   const pendingDrafts = new Map();
   const storageKey = (id)=>'transcription-pending-cloud-v1-'+id;
@@ -204,22 +254,31 @@
   function showWarning(message){warning.textContent=message;warning.hidden=!message}
   function showAuth(message=''){
     activeId=null;docs=[];renderShelves();
-    home.hidden=true;editor.hidden=true;el('save-exit-btn').hidden=true;bootView.hidden=true;authView.hidden=false;showWarning('');
+    home.hidden=true;editor.hidden=true;el('save-exit-btn').hidden=true;el('editor-fab-tools').hidden=true;closeCoverDialog();toggleEditorPanel(false);bootView.hidden=true;authView.hidden=false;showWarning('');
     say(message);
   }
   async function loadBooks() {
     if(!user || !client)return;
     const generation=accessGeneration;
     showWarning('');
-    const {data,error}=await client.from('transcriptions')
-      .select('id,title,kind,author,source,content,cover_color,created_at,updated_at')
+    let result=await client.from('transcriptions')
+      .select('id,title,kind,author,source,content,cover_color,cover_image,created_at,updated_at')
       .eq('user_id',user.id).order('created_at',{ascending:true});
+    // Old installations may not yet have run the cover migration. Keep text saving working.
+    coverSupport=true;
+    if(result.error && /cover_image|schema cache/i.test(String(result.error.message))){
+      coverSupport=false;
+      result=await client.from('transcriptions')
+        .select('id,title,kind,author,source,content,cover_color,created_at,updated_at')
+        .eq('user_id',user.id).order('created_at',{ascending:true});
+    }
+    const {data,error}=result;
     if(generation!==accessGeneration || !user)return;
     if(error){
       showWarning('데이터를 읽지 못했습니다. Supabase SQL Editor에서 이전에 안내한 테이블 생성 SQL이 성공했는지 확인해 주세요. ('+error.message+')');
       docs=[];
     }else{
-      docs=(data||[]).map((d,i)=>({id:d.id,title:d.title==='제목 없음'?'':d.title||'',kind:d.kind||'책',author:d.author||'',source:d.source||'',content:d.content||'',createdAt:Date.parse(d.created_at)||Date.now(),updatedAt:Date.parse(d.updated_at)||Date.now(),theme:Math.max(0,coverThemes.findIndex(t=>t[0].toLowerCase()===(d.cover_color||'').toLowerCase()))%coverThemes.length}));
+      docs=(data||[]).map((d,i)=>({id:d.id,title:d.title==='제목 없음'?'':d.title||'',kind:d.kind||'책',author:d.author||'',source:d.source||'',content:d.content||'',coverImage:d.cover_image||null,createdAt:Date.parse(d.created_at)||Date.now(),updatedAt:Date.parse(d.updated_at)||Date.now(),theme:Math.max(0,coverThemes.findIndex(t=>t[0].toLowerCase()===(d.cover_color||'').toLowerCase()))%coverThemes.length}));
       // Keep unsaved local drafts if cloud saving previously failed.
       let recovered=0;
       try {
@@ -228,17 +287,143 @@
           if(!draft?.id)continue;
           const index=docs.findIndex(d=>d.id===draft.id);
           if(index<0 || (draft.updatedAt||0)>(docs[index].updatedAt||0)){
-            if(index>=0)docs[index]=draft;else docs.push(draft);
+            if(index>=0){
+              if(draft.coverImage===undefined)draft.coverImage=docs[index].coverImage||null;
+              docs[index]=draft;
+            }else docs.push(draft);
             pendingDrafts.set(draft.id,draft);recovered++;
           }
         }
       } catch(e){}
       if(recovered)showWarning('저장이 완료되지 않은 로컬 임시 글 '+recovered+'개를 복구했습니다. 글을 열고 수정하면 클라우드 저장을 다시 시도합니다.');
+      if(!coverSupport)showWarning('필사 기록은 정상 표시됩니다. 표지 이미지 저장 기능을 사용하려면 함께 제공한 SQL 설정을 한 번 실행해 주세요.');
     }
     renderShelves();
     el('import-local-btn').hidden=!readLegacy().length;
-    bootView.hidden=true;authView.hidden=true;editor.hidden=true;el('save-exit-btn').hidden=true;home.hidden=false;
+    bootView.hidden=true;authView.hidden=true;editor.hidden=true;el('save-exit-btn').hidden=true;el('editor-fab-tools').hidden=true;home.hidden=false;
     el('account-email').textContent=user.email||'내 계정';
+  }
+  async function signedCoverUrl(path){
+    if(!path||!client||!user)return null;
+    const item=coverUrlCache.get(path);
+    if(item && item.expires>Date.now())return item.url;
+    try {
+      const {data,error}=await client.storage.from(COVER_BUCKET).createSignedUrl(path,3600);
+      if(error)throw error;
+      coverUrlCache.set(path,{url:data.signedUrl,expires:Date.now()+55*60*1000});
+      return data.signedUrl;
+    }catch(error){console.warn('표지 이미지 불러오기 실패:',error);return null;}
+  }
+  function coverStatus(message='',error=false){
+    const node=el('cover-dialog-status');node.textContent=message;node.classList.toggle('error',error);
+  }
+  function toggleEditorPanel(state){
+    const open=Boolean(state)&&!editor.hidden;
+    el('edit-panel').hidden=!open;el('edit-fab').setAttribute('aria-expanded',String(open));
+  }
+  function closeCoverDialog(){
+    if(coverBusy)return;
+    el('cover-dialog').hidden=true;
+    el('cover-file').value='';
+    coverStatus();
+  }
+  async function openCoverDialog(){
+    if(!current())return;
+    toggleEditorPanel(false);
+    el('cover-dialog').hidden=false;
+    const d=current(),preview=el('cover-preview');
+    preview.replaceChildren();
+    el('cover-remove-btn').hidden=!d.coverImage;
+    coverStatus();
+    if(d.coverImage){
+      preview.textContent='표지 불러오는 중…';
+      const key=d.coverImage;
+      const src=await signedCoverUrl(key);
+      if(!el('cover-dialog').hidden && current()?.coverImage===key){
+        if(src){const img=document.createElement('img');img.alt='현재 등록된 책 표지';img.src=src;preview.replaceChildren(img);}
+        else preview.textContent='표지를 미리 볼 수 없어요';
+      }
+    }else preview.textContent='아직 등록된 표지가 없어요';
+    if(!coverSupport)coverStatus('먼저 Supabase에서 표지 이미지 SQL 설정을 실행해야 합니다.',true);
+    el('cover-select-btn').disabled=!coverSupport;
+  }
+  function setCoverBusy(busy){
+    coverBusy=busy;
+    ['cover-select-btn','cover-remove-btn','cover-close-btn'].forEach(id=>el(id).disabled=busy);
+    el('cover-fab').disabled=busy;
+  }
+  async function compressCover(file){
+    if(!file.type.startsWith('image/'))throw new Error('이미지 파일을 선택해 주세요.');
+    if(file.size>12*1024*1024)throw new Error('12MB 이하 이미지를 선택해 주세요.');
+    let source;
+    if(typeof createImageBitmap==='function')source=await createImageBitmap(file);
+    else source=await new Promise((resolve,reject)=>{
+      const url=URL.createObjectURL(file),img=new Image();
+      img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('이미지를 읽을 수 없어요.'));};img.src=url;
+    });
+    const w=source.width,h=source.height;
+    if(!w||!h)throw new Error('이미지 크기를 확인할 수 없어요.');
+    const scale=Math.min(1,500/w,750/h);
+    const canvas=document.createElement('canvas');canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('이미지 변환에 실패했어요.');
+    ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    source.close?.();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.78));
+    if(!blob || blob.type!=='image/webp')throw new Error('이 브라우저에서 WebP 변환을 지원하지 않습니다.');
+    if(blob.size>1024*1024)throw new Error('변환된 이미지가 1MB보다 큽니다. 더 작은 이미지를 선택해 주세요.');
+    return blob;
+  }
+  async function uploadCoverFile(file){
+    const d=current();if(!d||!user||!coverSupport)return;
+    const person=user.id,original=d.coverImage;
+    setCoverBusy(true);coverStatus('이미지를 최적화하고 있어요…');
+    let path=null;
+    try {
+      flushSave();await(writeChains.get(d.id)||Promise.resolve());
+      const blob=await compressCover(file);
+      if(user?.id!==person)throw new Error('로그인 정보가 변경되었습니다.');
+      path=person+'/'+d.id+'-'+makeId()+'.webp';
+      coverStatus('표지를 클라우드에 업로드하는 중…');
+      const {error:uploadError}=await client.storage.from(COVER_BUCKET).upload(path,blob,{contentType:'image/webp',upsert:false});
+      if(uploadError)throw uploadError;
+      d.coverImage=path;d.updatedAt=Math.max(Date.now(),d.updatedAt+1);
+      savePendingDraft(d);setStatus('클라우드 저장 중…');
+      const ok=await saveNote(d);
+      if(!ok)throw new Error('표지 정보 저장에 실패했습니다.');
+      if(original && original!==path)client.storage.from(COVER_BUCKET).remove([original]).catch(()=>{});
+      el('cover-preview').replaceChildren();
+      const src=await signedCoverUrl(path);
+      if(src){const img=document.createElement('img');img.src=src;img.alt='새로운 책 표지';el('cover-preview').append(img);}
+      else el('cover-preview').textContent='표지 업로드됨';
+      el('cover-remove-btn').hidden=false;
+      coverStatus('책 표지가 저장됐어요.');
+    }catch(error){
+      if(path && d.coverImage!==path)client.storage.from(COVER_BUCKET).remove([path]).catch(()=>{});
+      if(path && d.coverImage===path){
+        // Keep an unsaved draft so the user can retry through normal text edits.
+        savePendingDraft(d);
+      }
+      coverStatus('표지 등록 실패: '+normalizeError(error),true);
+    }finally{setCoverBusy(false);}
+  }
+  async function removeCover(){
+    const d=current();if(!d?.coverImage||!user)return;
+    const old=d.coverImage;
+    setCoverBusy(true);coverStatus('표지를 제거하는 중…');
+    try {
+      flushSave();await(writeChains.get(d.id)||Promise.resolve());
+      d.coverImage=null;d.updatedAt=Math.max(Date.now(),d.updatedAt+1);
+      savePendingDraft(d);setStatus('클라우드 저장 중…');
+      const ok=await saveNote(d);
+      if(!ok){d.coverImage=old;throw new Error('표지 변경사항을 저장하지 못했어요.');}
+      client.storage.from(COVER_BUCKET).remove([old]).catch(()=>{});
+      coverUrlCache.delete(old);
+      el('cover-preview').textContent='아직 등록된 표지가 없어요';
+      el('cover-remove-btn').hidden=true;
+      coverStatus('표지를 삭제했어요.');
+    }catch(error){coverStatus('표지 삭제 실패: '+normalizeError(error),true);}
+    finally {setCoverBusy(false);}
   }
   function readLegacy(){
     try {const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(v)?v.filter(d=>d&&typeof d.id==='string'):[];}catch(e){return []}
@@ -247,7 +432,7 @@
     if(nextUser && user?.id===nextUser.id && (loadingUserId===nextUser.id || !home.hidden || !editor.hidden))return;
     accessGeneration++;
     user=nextUser||null;
-    pendingDrafts.clear();writeChains.clear();
+    pendingDrafts.clear();writeChains.clear();coverUrlCache.clear();
     if(!user){loadingUserId=null;showAuth();return;}
     loadingUserId=user.id;
     try{await loadBooks();}
@@ -262,7 +447,7 @@
   }
   function makeId(){return ((typeof crypto!=='undefined' && typeof crypto.randomUUID==='function' ? crypto.randomUUID() : null) || 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));}
   function current(){return docs.find(d=>d.id===activeId);}
-  function rowData(d){return {id:d.id,user_id:user.id,title:d.title?.trim()||'제목 없음',kind:d.kind||'책',author:d.author||'',source:d.source||'',content:d.content||'',cover_color:coverThemes[d.theme%coverThemes.length]?.[0]||coverThemes[0][0],created_at:new Date(d.createdAt).toISOString(),updated_at:new Date(d.updatedAt).toISOString()};}
+  function rowData(d){return {id:d.id,user_id:user.id,title:d.title?.trim()||'제목 없음',kind:d.kind||'책',author:d.author||'',source:d.source||'',content:d.content||'',cover_color:coverThemes[d.theme%coverThemes.length]?.[0]||coverThemes[0][0],...(coverSupport?{cover_image:d.coverImage||null}:{}),created_at:new Date(d.createdAt).toISOString(),updated_at:new Date(d.updatedAt).toISOString()};}
   function savePendingDraft(d){
     if(!user)return;
     pendingDrafts.set(d.id,structuredClone(d));
@@ -317,7 +502,7 @@
   async function createNote(){
     if(!user)return;
     flushSave();
-    const d={id:makeId(),title:'',kind:'책',author:'',source:'',content:'',createdAt:Date.now(),updatedAt:Date.now(),theme:docs.length%coverThemes.length};
+    const d={id:makeId(),title:'',kind:'책',author:'',source:'',content:'',coverImage:null,createdAt:Date.now(),updatedAt:Date.now(),theme:docs.length%coverThemes.length};
     docs.push(d);savePendingDraft(d);openNote(d.id,true);setStatus('클라우드 저장 중…');
     await saveNote(d);
   }
@@ -330,7 +515,19 @@
     const k=document.createElement('span');k.className='book-category';k.textContent=d.kind||'책';
     const t=document.createElement('span');t.className='book-title';t.textContent=d.title?.trim()||'제목 없는 글';
     const a=document.createElement('span');a.className='book-author';a.textContent=d.author?.trim()||'나의 필사';
-    book.append(k,t,a);book.setAttribute('aria-label',(d.title?.trim()||'제목 없는 글')+' 편집하기');
+    book.append(k,t,a);
+    if(d.coverImage){
+      const img=document.createElement('img');img.className='book-cover-img';img.alt='';img.loading='lazy';
+      // Delay revealing the cover until a signed private URL is available.
+      signedCoverUrl(d.coverImage).then(url=>{
+        if(url && book.isConnected && d.coverImage){
+          img.onload=()=>{if(book.isConnected)book.classList.add('has-cover');};
+          img.onerror=()=>{book.classList.remove('has-cover');img.remove();};
+          img.src=url;book.prepend(img);
+        }
+      });
+    }
+    book.setAttribute('aria-label',(d.title?.trim()||'제목 없는 글')+' 편집하기');
     book.addEventListener('click',()=>openNote(d.id));slot.append(book);return slot;
   }
   function makePlus(){
@@ -356,7 +553,7 @@
     }
     el('book-count').textContent=docs.length+'개의 기록';
   }
-  function showHome(){flushSave();activeId=null;editor.hidden=true;el('save-exit-btn').hidden=true;authView.hidden=true;home.hidden=false;renderShelves();window.scrollTo({top:0,behavior:'instant'});}
+  function showHome(){flushSave();activeId=null;editor.hidden=true;el('save-exit-btn').hidden=true;el('editor-fab-tools').hidden=true;closeCoverDialog();toggleEditorPanel(false);authView.hidden=true;home.hidden=false;renderShelves();window.scrollTo({top:0,behavior:'instant'});}
   async function saveAndReturn(){
     const d=current();if(!d||!user)return;
     const btn=el('save-exit-btn');
@@ -382,7 +579,7 @@
     titleField.value=d.title||'';kindField.value=d.kind||'책';authorField.value=d.author||'';sourceField.value=d.source||'';
     body.textContent=d.content||'';updateCount();updateSoundButton();
     resizeTitle();requestAnimationFrame(resizeTitle);
-    bootView.hidden=true;authView.hidden=true;home.hidden=true;editor.hidden=false;el('save-exit-btn').hidden=false;window.scrollTo({top:0,behavior:'instant'});
+    bootView.hidden=true;authView.hidden=true;home.hidden=true;editor.hidden=false;el('save-exit-btn').hidden=false;el('editor-fab-tools').hidden=false;closeCoverDialog();toggleEditorPanel(false);window.scrollTo({top:0,behavior:'instant'});
     setStatus(pendingDrafts.has(d.id)?'클라우드 저장 중…':'클라우드 저장됨');
     if(pendingDrafts.has(d.id))saveNote(d);
     if(focus)requestAnimationFrame(()=>titleField.focus());
@@ -396,6 +593,7 @@
     await (writeChains.get(d.id)||Promise.resolve());
     const {error}=await client.from('transcriptions').delete().eq('id',d.id).eq('user_id',user.id);
     if(error){setStatus('삭제 실패');showWarning('삭제 실패: '+normalizeError(error));return;}
+    if(d.coverImage)client.storage.from(COVER_BUCKET).remove([d.coverImage]).catch(()=>{});
     docs=docs.filter(x=>x.id!==d.id);clearPendingDraft(d.id);activeId=null;showHome();
   }
   function updateSoundButton(){
@@ -455,6 +653,14 @@
   kindField.addEventListener('change',queueSave);
   el('back-btn').addEventListener('click',showHome);
   el('save-exit-btn').addEventListener('click',saveAndReturn);
+  el('cover-fab').addEventListener('click',openCoverDialog);
+  el('edit-fab').addEventListener('click',()=>toggleEditorPanel(el('edit-panel').hidden));
+  el('cover-close-btn').addEventListener('click',closeCoverDialog);
+  el('cover-select-btn').addEventListener('click',()=>el('cover-file').click());
+  el('cover-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)uploadCoverFile(file);e.target.value='';});
+  el('cover-remove-btn').addEventListener('click',removeCover);
+  el('cover-dialog').addEventListener('click',e=>{if(e.target===el('cover-dialog'))closeCoverDialog();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!el('cover-dialog').hidden)closeCoverDialog();else toggleEditorPanel(false);}});
   el('delete-btn').addEventListener('click',deleteNote);
   el('sound-btn').addEventListener('click',()=>{
     soundOn=!soundOn;updateSoundButton();
@@ -494,7 +700,7 @@
     for(const old of legacy){
       if(existing.has(old.id))continue;
       const d={id:old.id,title:old.title||'',kind:old.kind||'책',author:old.author||'',source:old.source||'',content:old.content||'',createdAt:old.createdAt||Date.now(),updatedAt:old.updatedAt||Date.now(),theme:Number.isInteger(old.theme)?old.theme%coverThemes.length:added%coverThemes.length};
-      docs.push(d);existing.add(d.id);savePendingDraft(d);await saveNote(d);added++;
+      d.coverImage=null;docs.push(d);existing.add(d.id);savePendingDraft(d);await saveNote(d);added++;
     }
     renderShelves();showWarning(added?added+'개 기록을 가져왔습니다. 저장 상태를 확인해 주세요.':'이미 가져온 글이거나 중복된 글입니다.');
   });
