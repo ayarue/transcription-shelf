@@ -111,7 +111,7 @@
     .meta-field select {cursor:pointer}
     .meta-field--source input {flex:1;width:100%;min-width:0;max-width:none;text-overflow:clip}
     .editor-rule {height:1px;background:#e7e6df;margin-bottom:35px}
-    .writing-area {min-height:390px;font-family:var(--serif);font-size:17px;line-height:1.5;letter-spacing:-.015em;color:#474940;outline:none!important;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:#788a78}
+    .writing-area {min-height:390px;font-family:var(--serif);font-size:17px;line-height:1.7;letter-spacing:-.015em;color:#474940;outline:none!important;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:#788a78}
     .writing-area:empty:before {content:attr(data-placeholder);color:#b6b7ae;pointer-events:none}
     .editor-bottom {border-top:1px solid #eeece7;margin-top:60px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;color:#a2a49b;font-size:11px;gap:12px}
     .help {color:#93978d;line-height:1.7}
@@ -189,7 +189,7 @@
     .writing-area u {text-underline-offset:3px}
     .writing-area span[style*="background-color"] {border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
     @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head-inner{width:calc(100% - 100px)}.save-exit-btn,.editor-fab-tools{right:max(20px,calc((100vw - 115px - 790px)/2 - 32px))}.edit-panel{right:max(70px,calc((100vw - 115px - 790px)/2 + 16px))}.shelf,.shelf-captions{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
-    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{right:19px;bottom:19px}.editor-fab-tools{right:19px;top:clamp(135px,24vh,210px)}.edit-panel{right:19px;top:auto;bottom:80px;width:min(350px,calc(100vw - 38px))}.edit-panel .toolbar-popover{top:auto;bottom:calc(100% + 7px);max-height:min(400px,45vh)}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:10px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.shelf-captions{padding:0 2px;gap:8px}.shelf-caption{padding-top:8px}.shelf-caption-title{font-size:10px;line-height:1.4}.shelf-caption-date{font-size:9px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{height:66px}.editor-head-inner{width:calc(100% - 48px)}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:1.5}.delete-btn{font-size:10px}}
+    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{right:19px;bottom:19px}.editor-fab-tools{right:19px;top:clamp(135px,24vh,210px)}.edit-panel{right:19px;top:auto;bottom:80px;width:min(350px,calc(100vw - 38px))}.edit-panel .toolbar-popover{top:auto;bottom:calc(100% + 7px);max-height:min(400px,45vh)}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:10px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.shelf-captions{padding:0 2px;gap:8px}.shelf-caption{padding-top:8px}.shelf-caption-title{font-size:10px;line-height:1.4}.shelf-caption-date{font-size:9px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{height:66px}.editor-head-inner{width:calc(100% - 48px)}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:1.7}.delete-btn{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -1030,7 +1030,11 @@
       el('format-hint').textContent='선택한 텍스트에 링크를 연결했어요.';
     }catch(e){el('format-hint').textContent='http:// 또는 https:// 로 시작하는 주소를 입력해 주세요.';}
   });
-  document.addEventListener('mousedown',e=>{if(!el('edit-panel').contains(e.target) && !el('edit-fab').contains(e.target))closeFormatMenus();});
+  // Close the formatting panel when interacting anywhere outside it (mouse, touch, pen).
+  document.addEventListener('pointerdown',e=>{
+    if(el('edit-panel').hidden || el('edit-panel').contains(e.target) || el('edit-fab').contains(e.target))return;
+    toggleEditorPanel(false);
+  });
   // Pasting plain text prevents third-party HTML/CSS from altering the shelf design.
   body.addEventListener('paste',e=>{
     const text=e.clipboardData?.getData('text/plain');
