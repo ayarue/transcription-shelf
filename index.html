@@ -59,7 +59,9 @@
     /* A supplied book cover becomes the visible shelf cover. */
     .book.has-cover::before,.book.has-cover::after {display:none}
     .book.has-cover .book-category,.book.has-cover .book-title,.book.has-cover .book-author {display:none}
-    .book-cover-img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+    /* Keep the original book-cover proportions; scale its width to the shelf book height. */
+    .book.has-cover {width:min(100%,var(--cover-width,154px));height:auto;aspect-ratio:var(--cover-ratio,3/4);padding:0}
+    .book-cover-img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:1}
     .book:before {content:"";position:absolute;top:0;left:6px;bottom:0;width:1px;background:rgba(255,255,255,.16)}
     .book:hover {transform:translateY(-8px);box-shadow:3px 7px 0 rgba(40,38,28,.1), 8px 13px 15px rgba(40,38,28,.11)}
     .book::after {content:"";position:absolute;pointer-events:none;left:15%;width:100%;height:110%;top:25%;transform:rotate(30deg);border-left:1px solid rgba(255,255,255,.16)}
@@ -521,7 +523,16 @@
       // Delay revealing the cover until a signed private URL is available.
       signedCoverUrl(d.coverImage).then(url=>{
         if(url && book.isConnected && d.coverImage){
-          img.onload=()=>{if(book.isConnected)book.classList.add('has-cover');};
+          img.onload=()=>{
+            if(!book.isConnected)return;
+            const ratio=img.naturalWidth/img.naturalHeight;
+            const targetHeight=parseFloat(book.style.getPropertyValue('--book-height'))||192;
+            if(Number.isFinite(ratio) && ratio>0){
+              book.style.setProperty('--cover-ratio',String(ratio));
+              book.style.setProperty('--cover-width',(targetHeight*ratio)+'px');
+            }
+            book.classList.add('has-cover');
+          };
           img.onerror=()=>{book.classList.remove('has-cover');img.remove();};
           img.src=url;book.prepend(img);
         }
