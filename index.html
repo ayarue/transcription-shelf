@@ -72,7 +72,9 @@
     .home-footer {margin-top:48px;display:flex;align-items:center;justify-content:space-between;color:#9c9e96;font-size:11px}
     .home-footer .count {color:#73796e}
     /* Editor */
-    .editor-head {height:80px;border-bottom:1px solid #e8e6e0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 52px}
+    .editor-head {height:80px;border-bottom:1px solid #e8e6e0;display:flex;align-items:center;padding:0}
+    /* Align the editor actions with the writing column, not the wide app viewport. */
+    .editor-head-inner {width:calc(100% - 100px);max-width:690px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0}
     .icon-btn {background:transparent;border:none;color:#71746c;display:flex;align-items:center;gap:9px;padding:11px 0;font-size:12px}
     .icon-btn:hover {color:#222}
     .head-actions {display:flex;align-items:center;gap:18px}
@@ -100,12 +102,12 @@
     .help {color:#93978d;line-height:1.7}
     .sound-tip {font-size:10px;color:#afb1a8;margin-left:1px}
     /* Floating save-and-exit action stays in the visible viewport. */
-    .save-exit-btn {position:fixed;right:clamp(20px,3.5vw,52px);bottom:clamp(20px,3.5vw,42px);z-index:30;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid #aab0a3;border-radius:50%;background:rgba(250,249,246,.96);color:#647363;box-shadow:0 3px 16px rgba(30,43,32,.10);transition:background .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(7px)}
+    .save-exit-btn {position:fixed;right:max(20px,calc((100vw - 200px - 790px)/2 - 32px));bottom:clamp(20px,3.5vw,42px);z-index:30;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid #aab0a3;border-radius:50%;background:rgba(250,249,246,.96);color:#647363;box-shadow:0 3px 16px rgba(30,43,32,.10);transition:background .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(7px)}
     .save-exit-btn:hover {background:#e9eee5;transform:translateY(-2px);box-shadow:0 6px 19px rgba(30,43,32,.14)}
     .save-exit-btn:disabled {opacity:.65;cursor:wait;transform:none}
     .save-exit-btn svg {width:27px;height:27px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-    @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head{padding:0 30px}.shelf{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
-    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{width:48px;height:48px;right:19px;bottom:19px}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{padding:0 18px;height:66px}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
+    @media(max-width:1000px) {.shell{grid-template-columns:115px minmax(0,1fr)}.home-inner{padding:60px 45px 70px}.editor-head-inner{width:calc(100% - 100px)}.save-exit-btn{right:max(20px,calc((100vw - 115px - 790px)/2 - 32px))}.shelf{gap:12px}.book{padding:17px 13px 14px}.book-title{font-size:15px}}
+    @media(max-width:680px) {.meta{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:12px 15px}.meta-field--source{grid-column:1 / -1}.save-exit-btn{width:48px;height:48px;right:19px;bottom:19px}.auth-inner{padding:75px 25px}.auth-heading{font-size:32px}.shell{display:block}.sidebar{display:none}.home-inner{padding:42px 22px 75px}.home-heading{font-size:30px}.shelves{margin-top:54px;gap:42px}.shelf{min-height:197px;padding:0 2px 8px;gap:8px}.book,.ghost-book {width:100%;max-width:128px}.book {height:var(--book-height,155px);padding:12px 8px 10px}.book-title{font-size:12px}.book-category,.book-author{font-size:8px}.book-add{height:155px}.add-label{font-size:10px}.plus-ring{width:32px;height:32px;font-size:25px}.editor-head{height:66px}.editor-head-inner{width:calc(100% - 48px)}.head-actions{gap:9px}.save-indicator{display:none}.editor-content{padding:52px 24px 100px}.meta{gap:12px 17px}.title-input{font-size:31px}.writing-area{font-size:16px;line-height:2.1}.delete-btn{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -143,11 +145,13 @@
       </section>
       <section class="view" id="editor-view" hidden>
         <header class="editor-head">
-          <button class="icon-btn" id="back-btn" type="button"><span aria-hidden="true" style="font-size:18px">←</span> 서가로 돌아가기</button>
-          <div class="head-actions">
-            <div class="save-indicator"><span class="save-dot"></span><span id="save-label">자동 저장됨</span></div>
-            <button type="button" class="sound-btn on" id="sound-btn" aria-pressed="true"><span id="sound-icon">♫</span><span id="sound-label">타자기 소리 켜짐</span></button>
-            <button class="delete-btn" id="delete-btn" type="button">삭제</button>
+          <div class="editor-head-inner">
+            <button class="icon-btn" id="back-btn" type="button"><span aria-hidden="true" style="font-size:18px">←</span> 서가로 돌아가기</button>
+            <div class="head-actions">
+              <div class="save-indicator"><span class="save-dot"></span><span id="save-label">자동 저장됨</span></div>
+              <button type="button" class="sound-btn on" id="sound-btn" aria-pressed="true"><span id="sound-icon">♫</span><span id="sound-label">타자기 소리 켜짐</span></button>
+              <button class="delete-btn" id="delete-btn" type="button">삭제</button>
+            </div>
           </div>
         </header>
         <div class="editor-content">
