@@ -1,2 +1,2 @@
 # transcription-shelf
-나만의 필사 서가
+나만의 독사 서가
